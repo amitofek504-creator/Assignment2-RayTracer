@@ -1,0 +1,16 @@
+# Part 1 build output (the Makefile recreates bin/ on every build)
+Part1-Cpp/bin/*
+!Part1-Cpp/bin/.keep
+*.o
+*.d
+*.exe
+
+# Original course instructions: kept locally, not published
+docs/Assignment2.pdf
+
+# Part 2
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
