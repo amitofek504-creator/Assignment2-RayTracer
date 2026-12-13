@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Part 1: Debug (gdb)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Part1-Cpp/bin/main.exe",
+      "args": [
+        "res/scenes/${input:scene}"
+      ],
+      "cwd": "${workspaceFolder}/Part1-Cpp/bin",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/Users/amito/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/gdb.exe",
+      "preLaunchTask": "Part 1: Build (make)",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    },
+    {
+      "name": "Part 2: Open in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8080",
+      "webRoot": "${workspaceFolder}/Part2-WebGL",
+      "preLaunchTask": "Part 2: Start server (port 8080)"
+    },
+    {
+      "name": "Part 2: Open in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:8080",
+      "webRoot": "${workspaceFolder}/Part2-WebGL",
+      "preLaunchTask": "Part 2: Start server (port 8080)"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "scene",
+      "type": "pickString",
+      "description": "Scene file to render",
+      "options": [
+        "scene1.txt",
+        "scene2.txt",
+        "scene21.txt",
+        "scene3.txt",
+        "scene4.txt",
+        "scene41.txt",
+        "scene5.txt",
+        "scene51.txt",
+        "scene6.txt"
+      ],
+      "default": "scene1.txt"
+    }
+  ]
+}

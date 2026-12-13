@@ -1,0 +1,107 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Part 1: Build (make)",
+      "type": "shell",
+      "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}/Part1-Cpp"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Part 1: Run",
+      "type": "process",
+      "command": "${workspaceFolder}/Part1-Cpp/bin/main",
+      "windows": {
+        "command": "${workspaceFolder}\\Part1-Cpp\\bin\\main.exe"
+      },
+      "args": [
+        "res/scenes/${input:scene}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/Part1-Cpp/bin"
+      },
+      "dependsOn": "Part 1: Build (make)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Part 1: Clean",
+      "type": "shell",
+      "command": "make clean",
+      "options": {
+        "cwd": "${workspaceFolder}/Part1-Cpp"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bonus: Build FFT tool",
+      "type": "shell",
+      "command": "g++ -std=c++17 -Wall -I./include fft/fft.cpp src/stb_image.cpp src/stb_image_write.cpp -lfftw3 -o bin/fft",
+      "windows": {
+        "command": "g++ -std=c++17 -Wall -I./include fft/fft.cpp src/stb_image.cpp src/stb_image_write.cpp -L./lib/windows -lfftw3-3 -o bin/fft.exe; Copy-Item lib/windows/libfftw3-3.dll bin/ -Force",
+        "options": {
+          "cwd": "${workspaceFolder}/Part1-Cpp",
+          "shell": {
+            "executable": "powershell.exe",
+            "args": ["-NoProfile", "-Command"]
+          }
+        }
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Part1-Cpp"
+      },
+      "dependsOn": "Part 1: Build (make)",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Part 2: Start server (port 8080)",
+      "type": "shell",
+      "command": "python -u -m http.server 8080",
+      "options": {
+        "cwd": "${workspaceFolder}/Part2-WebGL"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "http-server",
+        "pattern": {
+          "regexp": "^__no_problems__$"
+        },
+        "background": {
+          "activeBegin": true,
+          "beginsPattern": "Serving HTTP",
+          "endsPattern": "Serving HTTP"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "scene",
+      "type": "pickString",
+      "description": "Scene file to render",
+      "options": [
+        "scene1.txt",
+        "scene2.txt",
+        "scene21.txt",
+        "scene3.txt",
+        "scene4.txt",
+        "scene41.txt",
+        "scene5.txt",
+        "scene51.txt",
+        "scene6.txt",
+        "checker.txt"
+      ],
+      "default": "scene1.txt"
+    }
+  ]
+}
