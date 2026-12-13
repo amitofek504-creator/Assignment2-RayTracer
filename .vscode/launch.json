@@ -13,7 +13,7 @@
       "stopAtEntry": false,
       "externalConsole": false,
       "MIMode": "gdb",
-      "miDebuggerPath": "C:/Users/amito/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/gdb.exe",
+      "miDebuggerPath": "gdb.exe",
       "preLaunchTask": "Part 1: Build (make)",
       "setupCommands": [
         {
