@@ -23,15 +23,15 @@ In VS Code: the task **Bonus: Build FFT tool**. The tool is outside `src/` on pu
 
 ## The steps
 
-Run from `Part1-Cpp/bin`. Each command is one step from the assignment.
+Run from `Part1-Cpp/bin`, in PowerShell or cmd. Each command is one step from the assignment.
 
 | Step | Command |
 | --- | --- |
-| 1. Ray trace the scene | `main.exe res/scenes/checker.txt out/fft/checker_1000.png` |
-| 2-3. FFT, max frequency, Nyquist | `fft.exe spectrum out/fft/checker_1000.png out/fft/spectrum_1000.png 0.1` |
-| 4. Ray trace at that rate | `main.exe res/scenes/checker.txt out/fft/checker_73.png --size 73` |
-| 5. FFT again | `fft.exe spectrum out/fft/checker_73.png out/fft/spectrum_73.png` |
-| 6. Compare (reconstruct and measure) | `fft.exe reconstruct out/fft/checker_73.png 1000 out/fft/rebuilt_73.png` then `fft.exe compare out/fft/checker_1000.png out/fft/rebuilt_73.png` |
+| 1. Ray trace the scene | `.\main.exe res/scenes/checker.txt out/fft/checker_1000.png` |
+| 2-3. FFT, max frequency, Nyquist | `.\fft.exe spectrum out/fft/checker_1000.png out/fft/spectrum_1000.png 0.1` |
+| 4. Ray trace at that rate | `.\main.exe res/scenes/checker.txt out/fft/checker_73.png --size 73` |
+| 5. FFT again | `.\fft.exe spectrum out/fft/checker_73.png out/fft/spectrum_73.png` |
+| 6. Compare (reconstruct and measure) | `.\fft.exe reconstruct out/fft/checker_73.png 1000 out/fft/rebuilt_73.png` then `.\fft.exe compare out/fft/checker_1000.png out/fft/rebuilt_73.png` |
 
 `--checker S` changes the square size.
 
